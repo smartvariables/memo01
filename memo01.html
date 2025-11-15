@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>シンプルメモ</title>
+</head>
+<body>
+  <h1>メモアプリ</h1>
+  <textarea id="memo" rows="10" cols="50" placeholder="ここにメモを書いてください..."></textarea><br>
+  <button onclick="saveMemo()">保存</button>
+  <button onclick="loadMemo()">読み込み</button>
+  <script>
+    function saveMemo() {
+      const memo = document.getElementById("memo").value;
+      localStorage.setItem("myMemo", memo);
+      alert("メモを保存しました！");
+    }
+
+    function loadMemo() {
+      const memo = localStorage.getItem("myMemo");
+      document.getElementById("memo").value = memo || "";
+    }
+
+    // ページ読み込み時に自動でメモを読み込む
+    window.onload = loadMemo;
+  </script>
+</body>
+</html>
